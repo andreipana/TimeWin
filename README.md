@@ -110,3 +110,19 @@ min 48.79 ms, median 52.05 ms, max 56.18 ms (10 runs)
 - "Visible" means a top-level window was shown. A splash screen counts as a window. It does not mean the first frame has been painted.
 - Elevated programs are only observed reliably if `timewin` is also elevated.
 - Back-to-back runs are warm. For cold-start numbers, measure after a reboot or after flushing the file cache.
+
+## Releases
+
+Prebuilt `timewin.exe` files are on the repository's Releases page.
+
+To publish a new release:
+
+1. Set the new `version` in `Cargo.toml` and commit it to `main`.
+2. Tag that commit with the same version prefixed by `v`, and push the tag:
+
+   ```
+   git tag v1.0.1
+   git push origin v1.0.1
+   ```
+
+A GitHub Actions workflow (`.github/workflows/release.yml`) then builds the exe and attaches it, with a SHA-256 checksum, to a new release. It fails if the tag does not match the `Cargo.toml` version or the tagged commit is not on `main`. A tag containing a dash, such as `v1.1.0-beta1`, is marked as a pre-release.
