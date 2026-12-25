@@ -1,7 +1,13 @@
 [package]
 name = "timewin"
-version = "0.1.0"
+version = "1.0.0"
+description = "Measures time from process start until its first window is visible"
+authors = ["Andrei Pana"]
 edition = "2024"
 
 [dependencies]
 windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_JobObjects", "Win32_System_Performance", "Win32_UI_Accessibility", "Win32_UI_WindowsAndMessaging", "Win32_Security"] }
+
+[build-dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_System_SystemInformation"] }
+winresource = "0.1.34"

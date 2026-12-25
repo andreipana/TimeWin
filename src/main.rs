@@ -5,6 +5,13 @@ use std::time::Duration;
 
 use measure::Outcome;
 
+/// "1.0.0" is shown as "1.0"; any non-zero patch is shown in full.
+fn banner() -> String {
+    let v = env!("CARGO_PKG_VERSION");
+    let v = v.strip_suffix(".0").unwrap_or(v);
+    format!("TimeWin {v} by Andrei Pana. Built on {}", env!("TIMEWIN_BUILD_DATE"))
+}
+
 const USAGE: &str = "\
 timewin - measure time from process start until its first window is visible
 
@@ -74,6 +81,7 @@ fn parse_args() -> Result<Args, String> {
 }
 
 fn main() -> ExitCode {
+    println!("{}", banner());
     let args = match parse_args() {
         Ok(a) => a,
         Err(e) => {

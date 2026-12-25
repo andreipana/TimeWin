@@ -21,7 +21,21 @@ cargo build --release
 
 The binary is `target\release\timewin.exe`.
 
+## Versioning
+
+The version lives in one place: `version` in `Cargo.toml`. The build embeds it in the exe's Properties > Details tab (file and product version, company, copyright, description, and so on) and shows it in the startup line. `1.0.0` is shown as `1.0`.
+
+The build date is the local date on the machine when the exe was compiled. It is baked in at build time (not read when the program runs) and is refreshed whenever the sources change. Set `SOURCE_DATE_EPOCH` (UTC seconds) to pin it for a reproducible build.
+
+Building the resources needs the Windows SDK (`rc.exe`), which comes with Visual Studio Build Tools.
+
 ## Usage
+
+Every run starts with a banner line:
+
+```
+TimeWin 1.0 by Andrei Pana. Built on 2026.12.25
+```
 
 ```
 timewin [OPTIONS] <program> [args...]
