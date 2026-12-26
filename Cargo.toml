@@ -3,6 +3,7 @@ name = "timewin"
 version = "1.0.0"
 description = "Measures time from process start until its first window is visible"
 authors = ["Andrei Pana"]
+license = "MIT"
 edition = "2024"
 
 [dependencies]

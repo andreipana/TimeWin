@@ -126,3 +126,7 @@ To publish a new release:
    ```
 
 A GitHub Actions workflow (`.github/workflows/release.yml`) then builds the exe and attaches it, with a SHA-256 checksum, to a new release. It fails if the tag does not match the `Cargo.toml` version or the tagged commit is not on `main`. A tag containing a dash, such as `v1.1.0-beta1`, is marked as a pre-release.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
